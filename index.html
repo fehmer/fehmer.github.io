@@ -23,6 +23,9 @@
   }
   :root {
     color-scheme: dark light;
+    /* no rubber-band over-scroll: keeps the canvas (flat --bg) from being
+       exposed past the photo when the viewport bounces */
+    overscroll-behavior: none;
     /* stops body's background from propagating to the canvas, so the
        body fade-in animation also fades the background layers */
     background: var(--bg);
