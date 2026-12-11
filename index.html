@@ -166,6 +166,29 @@
     text-align: center;
     font-size: .9375em;
     color: #ffffffd9;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    row-gap: .25em;
+  }
+
+  footer > span + span {
+    margin-left: .85em;
+    padding-left: .85em;
+    border-left: 1px solid color-mix(in oklab, currentColor 35%, transparent);
+  }
+
+  @media (max-width: 36em) {
+    footer {
+      flex-direction: column;
+      align-items: center;
+    }
+
+    footer > span + span {
+      border-left: 0;
+      margin-left: 0;
+      padding-left: 0;
+    }
   }
 </style>
 
@@ -189,12 +212,15 @@
       <a href="#email" id="email" data-user="contact2027_at_fehmer.info" aria-label="Email"><svg aria-hidden="true" viewBox="0 0 512 512">
           <path d="M61.4 64C27.5 64 0 91.5 0 125.4 0 126.3 0 127.1 .1 128L0 128 0 384c0 35.3 28.7 64 64 64l384 0c35.3 0 64-28.7 64-64l0-256-.1 0c0-.9 .1-1.7 .1-2.6 0-33.9-27.5-61.4-61.4-61.4L61.4 64zM464 192.3L464 384c0 8.8-7.2 16-16 16L64 400c-8.8 0-16-7.2-16-16l0-191.7 154.8 117.4c31.4 23.9 74.9 23.9 106.4 0L464 192.3zM48 125.4C48 118 54 112 61.4 112l389.2 0c7.4 0 13.4 6 13.4 13.4 0 4.2-2 8.2-5.3 10.7L280.2 271.5c-14.3 10.8-34.1 10.8-48.4 0L53.3 136.1c-3.3-2.5-5.3-6.5-5.3-10.7z" />
         </svg></a>
-      <a href="https://keebs.fehmer.info/" target="_blank" rel="noopener" aria-label="Keyboard"><svg aria-hidden="true" viewBox="0 0 576 512" style="width: 2em; height: 1.5em">
+      <a href="https://keebs.fehmer.info/" target="_blank" rel="noopener" aria-label="Keyboard" style="padding-inline: .25em"><svg aria-hidden="true" viewBox="0 0 576 512" style="width: 2em; height: 1.5em">
           <path d="M64 112c-8.8 0-16 7.2-16 16l0 256c0 8.8 7.2 16 16 16l448 0c8.8 0 16-7.2 16-16l0-256c0-8.8-7.2-16-16-16L64 112zM0 128C0 92.7 28.7 64 64 64l448 0c35.3 0 64 28.7 64 64l0 256c0 35.3-28.7 64-64 64L64 448c-35.3 0-64-28.7-64-64L0 128zM176 320l224 0c8.8 0 16 7.2 16 16l0 16c0 8.8-7.2 16-16 16l-224 0c-8.8 0-16-7.2-16-16l0-16c0-8.8 7.2-16 16-16zm-72-72c0-8.8 7.2-16 16-16l16 0c8.8 0 16 7.2 16 16l0 16c0 8.8-7.2 16-16 16l-16 0c-8.8 0-16-7.2-16-16l0-16zm16-96l16 0c8.8 0 16 7.2 16 16l0 16c0 8.8-7.2 16-16 16l-16 0c-8.8 0-16-7.2-16-16l0-16c0-8.8 7.2-16 16-16zm64 96c0-8.8 7.2-16 16-16l16 0c8.8 0 16 7.2 16 16l0 16c0 8.8-7.2 16-16 16l-16 0c-8.8 0-16-7.2-16-16l0-16zm16-96l16 0c8.8 0 16 7.2 16 16l0 16c0 8.8-7.2 16-16 16l-16 0c-8.8 0-16-7.2-16-16l0-16c0-8.8 7.2-16 16-16zm64 96c0-8.8 7.2-16 16-16l16 0c8.8 0 16 7.2 16 16l0 16c0 8.8-7.2 16-16 16l-16 0c-8.8 0-16-7.2-16-16l0-16zm16-96l16 0c8.8 0 16 7.2 16 16l0 16c0 8.8-7.2 16-16 16l-16 0c-8.8 0-16-7.2-16-16l0-16c0-8.8 7.2-16 16-16zm64 96c0-8.8 7.2-16 16-16l16 0c8.8 0 16 7.2 16 16l0 16c0 8.8-7.2 16-16 16l-16 0c-8.8 0-16-7.2-16-16l0-16zm16-96l16 0c8.8 0 16 7.2 16 16l0 16c0 8.8-7.2 16-16 16l-16 0c-8.8 0-16-7.2-16-16l0-16c0-8.8 7.2-16 16-16zm64 96c0-8.8 7.2-16 16-16l16 0c8.8 0 16 7.2 16 16l0 16c0 8.8-7.2 16-16 16l-16 0c-8.8 0-16-7.2-16-16l0-16zm16-96l16 0c8.8 0 16 7.2 16 16l0 16c0 8.8-7.2 16-16 16l-16 0c-8.8 0-16-7.2-16-16l0-16c0-8.8 7.2-16 16-16z" />
         </svg></a>
     </nav>
   </main>
-  <footer>© 2004–2027 Christian Fehmer | Icons: Font Awesome (CC BY 4.0)</footer>
+  <footer>
+    <span>© 2004–2027 Christian Fehmer</span>
+    <span>Font Awesome (CC BY 4.0)</span>
+  </footer>
 <script>
   document.getElementById("email").addEventListener("click", (e) => {
     e.preventDefault();
