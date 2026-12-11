@@ -9,8 +9,8 @@
 <link rel="icon" href="assets/icons/icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="preload" as="image" href="images/bg-small.webp" fetchpriority="high" media="(max-width: 699.98px)">
-<link rel="preload" as="image" href="images/bg.webp" fetchpriority="high" media="(min-width: 700px)">
+<link rel="preload" as="image" href="assets/images/bg-small.webp" fetchpriority="high" media="(max-width: 699.98px)">
+<link rel="preload" as="image" href="assets/images/bg.webp" fetchpriority="high" media="(min-width: 700px)">
 <meta name="theme-color" content="#f4f4f2" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#101014" media="(prefers-color-scheme: dark)">
 <link rel="preload" href="assets/webfonts/SourceSans3.woff2" as="font" type="font/woff2" crossorigin>
@@ -57,12 +57,12 @@
       0 24px 48px light-dark(#0000000f, #00000080);
 
     
-    --bg-image: url(images/bg-small.webp);
+    --bg-image: url(assets/images/bg-small.webp);
   }
 
   @media (min-width: 700px) {
     :root {
-      --bg-image: url(images/bg.webp);
+      --bg-image: url(assets/images/bg.webp);
     }
   }
 
@@ -198,7 +198,7 @@
 <body>
   <main class="card">
     <img
-      src="images/avatar.webp"
+      src="assets/images/avatar.webp"
       alt="Christian Fehmer avatar" width="112" height="112">
     <h1>Christian Fehmer</h1>
     <p class="role">Software Engineer</p>
