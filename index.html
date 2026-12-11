@@ -19,6 +19,8 @@
   }
   :root {
     color-scheme: light dark;
+    /* single scaling knob: every em/rem size below derives from this */
+    font-size: clamp(13px, 1vw + 2px, 16px);
     /* stops body's background from propagating to the canvas, so the
        body fade-in animation also fades the background layers */
     background: var(--bg);
@@ -60,7 +62,7 @@
       linear-gradient(60deg, var(--tint-1) 5%, var(--tint-2)) fixed,
       var(--bg) url(images/bg.webp) center / cover fixed no-repeat;
     color: var(--text);
-    font: 16px/1.5 'Source Sans 3', system-ui, sans-serif;
+    font: 1rem/1.5 'Source Sans 3', system-ui, sans-serif;
     font-size-adjust: from-font;
     text-transform: uppercase;
 
@@ -84,7 +86,7 @@
     text-align: center;
 
     img {
-      width: 112px;
+      width: 7em;
       aspect-ratio: 1;
       border-radius: 50%;
       object-fit: cover;
@@ -122,14 +124,14 @@
         transition: background-color .2s, color .2s, transform .2s;
 
         svg {
-          width: 20px;
-          height: 20px;
+          width: 1.5em;
+          height: 1.5em;
           fill: currentColor;
         }
 
         &:last-child svg {
-          width: 28px;
-          height: 20px;
+          width: 2em;
+          height: 1.5em;
         }
 
         &:hover,
