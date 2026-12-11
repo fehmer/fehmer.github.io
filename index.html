@@ -3,6 +3,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="dark light">
+<meta name="text-scale" content="scale">
 <title>Christian Fehmer</title>
 <link rel="icon" href="assets/icons/favicon.ico" sizes="any">
 <link rel="icon" href="assets/icons/icon.svg" type="image/svg+xml">
@@ -22,10 +23,6 @@
   }
   :root {
     color-scheme: dark light;
-    /* single scaling knob: every em/rem size below derives from this.
-       max 19.2px = 20% above the old 16px cap, so large screens get
-       a 20% bigger card; phones keep the 13px floor */
-    font-size: clamp(13px, 1vw + 4px, 20px);
     /* stops body's background from propagating to the canvas, so the
        body fade-in animation also fades the background layers */
     background: var(--bg);
@@ -77,7 +74,10 @@
       linear-gradient(60deg, var(--tint-1) 5%, var(--tint-2)) fixed,
       var(--bg) var(--bg-image) center / cover fixed no-repeat;
     color: var(--text);
-    font: 1rem/1.5 'Source Sans 3', system-ui, sans-serif;
+    font: 1em/1.5 'Source Sans 3', system-ui, sans-serif;
+    /* single scaling knob: em bounds keep OS text scale working; 1.25em = 20%
+       above the 16px default on wide screens, .8125em floors phones at 13px */
+    font-size: clamp(.8125em, 1vw + .25em, 1.25em);
     font-size-adjust: from-font;
     text-transform: uppercase;
 
@@ -93,10 +93,10 @@
   .card {
     display: grid;
     justify-items: center;
-    gap: .25rem;
-    padding: 3.5rem 5rem 2.5rem;
+    gap: .25em;
+    padding: 3.5em min(5em, 8vw) 2.5em;
     background: var(--card);
-    border-radius: .5rem;
+    border-radius: .5em;
     box-shadow: var(--shadow);
     text-align: center;
 
@@ -106,12 +106,12 @@
       aspect-ratio: 1 / 1;
       border-radius: 50%;
       object-fit: cover;
-      margin-bottom: .75rem;
+      margin-bottom: .75em;
     }
 
     h1 {
       margin: 0;
-      font-size: 1.75rem;
+      font-size: 1.75em;
       font-weight: 300;
       letter-spacing: .06em;
     }
@@ -125,16 +125,16 @@
 
     nav {
       display: flex;
-      gap: .25rem;
-      margin-top: 1.75rem;
-      padding-top: 1.5rem;
+      gap: .25em;
+      margin-top: 1.75em;
+      padding-top: 1.5em;
       border-top: 1px solid color-mix(in oklab, var(--text) 12%, transparent);
 
       a {
         display: grid;
         place-items: center;
-        width: 2.5rem;
-        height: 2.5rem;
+        width: 2.5em;
+        height: 2.5em;
         border-radius: 50%;
         color: var(--secondary);
         transition: background-color .2s, color .2s, transform .2s;
@@ -157,12 +157,14 @@
 
   footer {
     position: fixed;
-    inset-block-end: 1rem;
+    inset-block-end: 1em;
     inset-inline: 0;
     margin-inline: auto;
     width: fit-content;
+    max-width: 100vw;
+    padding-inline: 1em;
     text-align: center;
-    font-size: .9375rem;
+    font-size: .9375em;
     color: #ffffffd9;
   }
 </style>
