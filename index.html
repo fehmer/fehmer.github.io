@@ -147,7 +147,6 @@
 
         &:hover,
         &:focus-visible {
-          background: color-mix(in oklab, var(--accent) 15%, transparent);
           color: var(--accent);
           transform: translateY(-2px);
         }
@@ -170,6 +169,10 @@
     flex-wrap: wrap;
     justify-content: center;
     row-gap: .25em;
+  }
+
+  footer a {
+    color: inherit;
   }
 
   footer > span + span {
@@ -219,7 +222,7 @@
   </main>
   <footer>
     <span>© 2004–2027 Christian Fehmer</span>
-    <span>Font Awesome (CC BY 4.0)</span>
+    <span>Font Awesome (<a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>)</span>
   </footer>
 <script>
   document.getElementById("email").addEventListener("click", (e) => {
