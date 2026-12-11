@@ -2,7 +2,7 @@
 <html lang="en">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="color-scheme" content="light dark">
+<meta name="color-scheme" content="dark light">
 <title>Christian Fehmer</title>
 <link rel="icon" href="assets/icons/favicon.ico" sizes="any">
 <link rel="icon" href="assets/icons/icon.svg" type="image/svg+xml">
@@ -21,9 +21,11 @@
     font-display: swap;
   }
   :root {
-    color-scheme: light dark;
-    /* single scaling knob: every em/rem size below derives from this */
-    font-size: clamp(13px, 1vw + 2px, 16px);
+    color-scheme: dark light;
+    /* single scaling knob: every em/rem size below derives from this.
+       max 19.2px = 20% above the old 16px cap, so large screens get
+       a 20% bigger card; phones keep the 13px floor */
+    font-size: clamp(13px, 1vw + 4px, 20px);
     /* stops body's background from propagating to the canvas, so the
        body fade-in animation also fades the background layers */
     background: var(--bg);
@@ -80,7 +82,7 @@
     text-transform: uppercase;
 
     @media (prefers-reduced-motion: no-preference) {
-      animation: fade-in .6s ease-out;
+      animation: fade-in .3s ease-out;
     }
   }
 
